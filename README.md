@@ -17,9 +17,17 @@ The start screen fades between a present-day photo and its past version:
 
 ![The start screen in the present and in 1880](docs/start-screen.jpg)
 
-This is the smoke test's output: a Wikimedia photo of the Walnut Street Bridge in Chattanooga, and the same view in 1935. Klein took about 2.7 seconds.
+These come straight from the app, with no hand edits: each photo went through the history step and Klein once. Each run takes about 10 to 15 seconds in total.
+
+![Five photos and what the app made from each one](docs/app-results.jpg)
+
+This is the smoke test's output: a Wikimedia photo of the Walnut Street Bridge in Chattanooga, and the same view in 1935.
 
 ![Walnut Street Bridge today and in 1935](docs/bridge-1935.jpg)
+
+## Getting the era right
+
+Klein paints every name it reads, and it keeps whatever the prompt tells it to keep. So the prompt rules in `lib/server/history.ts` treat a city skyline as something built, not as a horizon. The prompt describes the skyline of that year: how tall ordinary buildings were, which towers already stood, open sky around them, and the lamps and boats of the time. It never names a building that didn't exist yet. The server also picks the photo style for the year (sepia for the 1880s, black and white up to the 1930s, Kodachrome colour for the 1940s to 1960s).
 
 ## Running it
 
@@ -31,8 +39,8 @@ Create `.env.local`:
 TIMELENS_OPENAI_API_KEY=...
 RUNPOD_API_KEY=...
 RUNPOD_ENDPOINT_ID=...
-# optional: "none" (default, fastest) or "low"
-TIMELENS_REASONING=none
+# optional: "low" (default) or "none", which is 2 to 3 seconds faster but gets more era details wrong
+TIMELENS_REASONING=low
 ```
 
 Then:
@@ -66,5 +74,6 @@ The example photos are from Wikimedia Commons. The past versions are made by the
 - "Walnut Street Bridge, Chattanooga, Tennessee.JPG" by Snickersnack30, CC BY-SA 3.0
 - "Walnut Street Bridge; Chattanooga, Tennessee; April 5, 2013.JPG" by Stephen Matthew Milligan, CC BY-SA 3.0
 - "Pont de Brooklyn de nuit - Octobre 2008 edit.jpg" by Martin St-Amant (S23678), CC BY 3.0
+- "Lower Manhattan from Brooklyn May 2015 panorama.jpg" by King of Hearts, CC BY-SA 3.0
 
 `scripts/hero/*.json` lists the source file, author and license for every example image.

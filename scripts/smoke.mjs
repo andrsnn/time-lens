@@ -35,7 +35,7 @@ async function ensureSample() {
     await fs.access(SAMPLE);
   } catch {
     console.log("Downloading sample photo from Wikimedia Commons...");
-    const res = await fetch(SAMPLE_URL, { headers: { "User-Agent": "TimeLens/0.1 (+https://github.com/andrsnn/time-lens-public)" } });
+    const res = await fetch(SAMPLE_URL, { headers: { "User-Agent": "TimeLens/0.1 (+https://github.com/andrsnn/time-lens)" } });
     if (!res.ok) throw new Error(`sample download HTTP ${res.status}`);
     const raw = Buffer.from(await res.arrayBuffer());
     const jpg = await sharp(raw)

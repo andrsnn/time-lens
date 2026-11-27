@@ -2,7 +2,7 @@
 import sharp from "sharp";
 import fs from "node:fs";
 const base = "http://localhost:3300";
-const UA = { "User-Agent": "TimeLens/0.1 (+https://github.com/andrsnn/time-lens-public)" };
+const UA = { "User-Agent": "TimeLens/0.1 (+https://github.com/andrsnn/time-lens)" };
 const places = [
   { id: "sf", q: "San Francisco Ferry Building Embarcadero street", lat: 37.7955, lon: -122.3937 },
   { id: "bridge", q: "Walnut Street Bridge Chattanooga", lat: 35.0586, lon: -85.3075 },

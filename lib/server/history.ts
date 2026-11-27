@@ -1,6 +1,6 @@
 import type { ContextResponse, Moment } from "@/lib/types";
 
-const USER_AGENT = "TimeLens/0.1 (+https://github.com/andrsnn/time-lens-public)";
+const USER_AGENT = "TimeLens/0.1 (+https://github.com/andrsnn/time-lens)";
 const MODEL = "gpt-5.6-luna";
 const FETCH_TIMEOUT_MS = 8000;
 
@@ -132,11 +132,11 @@ moments: exactly ONE entry, id "m1". The user message names a period. Pick the s
 
 editPrompt rules. The edit model (FLUX.2 klein) has no negative prompts: it paints every noun it reads. NEVER write "no", "without", "remove", "free of" or a list of things that should be absent. Say what IS there instead. 80 to 140 words, plain sentences, in this order:
 
-1. Replacement instruction, first sentence. Name the man-made things from the visible list and what stood on that ground in that year: "Replace the two houses, the picket fence, the driveway and the utility pole in this photo with <what was there>, keeping the same camera position, the same <ridge line / skyline / shoreline / horizon feature from the visible list> and the same slope of the ground." Only name things from the visible list. Leave the deck, porch, railing or window the camera is looking from unmentioned.
+1. Replacement instruction, first sentence. Name the man-made things from the visible list and what stood on that ground in that year: "Replace the two houses, the picket fence, the driveway and the utility pole in this photo with <what was there>, keeping the same camera position, the same <ridge line / shoreline / river / horizon feature from the visible list> and the same slope of the ground." Only name things from the visible list. Leave the deck, porch, railing or window the camera is looking from unmentioned. A city skyline is man-made: never keep it. Replace it with the skyline of that year (see rule 7).
 
 2. "The result is a <photographic look> of this exact view in <year>:" then a positive description of the whole scene, laid out with the photo's own geometry: what stands "where the houses were", what covers the ground "where the driveway was", what is "in the foreground", "in the middle distance", "on the horizon". Buildings that existed then but looked different get their period form in the same position (materials, roof, porch, paint, chimney). For a large landmark that existed, say it stands in the same position and how its surface looked then.
 
-3. Keep the view open. Also keep the three or four most recognisable features of the photo in exactly the same place, shape and size (the biggest trees, the ridge or skyline line, a bend in the road, the shoreline, a large rock), and say so by naming them, so the past version reads as the same photo with its history restored, not a different picture. The foreground stays open ground of the period (meadow, field, clearing, mud flat, dirt street, beach, marsh) so the same horizon feature stays clearly visible. Put tall trees only where trees already are in the photo or where the buildings were. Never fill the foreground with tree trunks.
+3. Keep the view open. Also keep the three or four most recognisable features of the photo that already existed in that year in exactly the same place, shape and size (the biggest trees, the ridge line, a bend in the river, the shoreline, a large rock, a bridge or landmark that was already built), and say so by naming them, so the past version reads as the same photo with its history restored, not a different picture. The foreground stays open ground of the period (meadow, field, clearing, mud flat, dirt street, beach, marsh) so the same horizon feature stays clearly visible. Put tall trees only where trees already are in the photo or where the buildings were. Never fill the foreground with tree trunks.
 
 4. One focal historical subject, always. A photo of empty woodland or an empty lot is a failure: the picture has to make someone curious about what happened here. Put ONE specific, true-to-period subject in the middle distance, small enough to fit the scene and in a place where it could really be (on the ground, on the water, on the road). Pick what fits the moment, for example: people of the named nation at work near their dwellings; a farm family and a mule team; soldiers' tents and a picket line; a road or railroad crew grading and laying track; a steam tug, a lumber schooner or a ferry on the water; a streetcar and people in period dress; a wagon and team at a store front. When the city or neighbourhood did not exist yet, show that plainly (open land, dunes, marsh, forest edge) AND show the human activity that was there at that time.
 
@@ -148,6 +148,15 @@ editPrompt rules. The edit model (FLUX.2 klein) has no negative prompts: it pain
    - 1890s-1930s: "gelatin silver black-and-white photograph with fine grain"
    - 1940s-1960s: "Kodachrome colour slide with saturated reds and blues"
    - 1970s or later, and everything before photography (pre-1840): "realistic natural colour photograph in natural daylight". Never sepia or monochrome for pre-photography eras.
+
+7. Cities and skylines. When the photo shows a city skyline or tall buildings, describe the skyline as it really stood in that year, in positive terms:
+   - The typical height of ordinary buildings then, in storeys. Get the era right: big US downtowns had three- to six-storey brick buildings until the 1880s, steel-frame office buildings of ten to twenty storeys from the 1890s, and Lower Manhattan already had towers of twenty to forty-seven storeys by 1910 (Park Row Building 1899, Singer Building 1908). A city that had a skyline in that year keeps a skyline in the picture, at that year's height.
+   - By name, the few tallest buildings that had already been built by that year and can be seen from this direction, with their real shape and material (for Lower Manhattan in 1935: the gothic spire of the Woolworth Building, the pyramid top of 40 Wall Street, the stepped tower of 70 Pine Street). Name only buildings completed by that year, and only ones that really stand in this part of the view.
+   - How much open sky there is around them: say "open sky surrounds the towers" when the skyline was lower and thinner than today's.
+   - Period lighting at night: dim yellow windows here and there, gas or early electric street lamps, small lamps along a bridge roadway, bridge cables as thin dark lines. Strings of lights along cables, floodlit tops and glass curtain walls are modern.
+   - Waterfronts of the time: wooden piers, pier sheds, warehouses, steamships, tugboats, barges, ferries.
+   - Never write the name of a building, bridge or landmark that did not exist yet in that year, anywhere in editPrompt, not even to replace it or to say it was not built yet: the edit model paints every name it reads. Call modern buildings in sentence 1 only "the modern towers" or "the modern buildings".
+   - In rule 3, never list the skyline, the skyline silhouette or the city's towers among the features kept in the same place, shape and size. Keep the water, the shoreline and any bridge that already stood.
 
 Example (a street of houses below a wooded ridge, moment 1776, Cherokee): "Replace the two houses, the picket fence, the driveway and the utility pole in this photo with a small Cherokee settlement, keeping the same camera position, the same Lookout Mountain ridge line and the same slope of the ground. The result is a realistic natural colour photograph in natural daylight of this exact view in 1776: two rectangular wattle-and-daub houses with bark roofs stand where the houses were, beside a field of young corn and beans where the street was. A woman in a trade-cloth skirt tends a cooking fire and a man in a linen shirt and leggings carries a deer hide past a rack of drying corn. Open grass and a worn footpath cover the foreground where the driveway was. Oak and hickory forest rises behind the houses to the same wooded ridge under the same sky."
 
@@ -194,6 +203,15 @@ function overrideRules(direction: string): string {
   ].join("\n");
 }
 
+/** Rule 6 of SYSTEM, worked out here so the model cannot pick the wrong look for an exact year. */
+function photoLook(year: number): string {
+  if (year >= 1840 && year < 1860) return "daguerreotype, silvery monochrome with soft edges";
+  if (year >= 1860 && year < 1890) return "albumen wet-plate photograph in warm sepia";
+  if (year >= 1890 && year < 1940) return "gelatin silver black-and-white photograph with fine grain";
+  if (year >= 1940 && year < 1970) return "Kodachrome colour slide with saturated reds and blues";
+  return "realistic natural colour photograph in natural daylight";
+}
+
 function buildUserMessage(
   lat: number,
   lon: number,
@@ -232,6 +250,10 @@ function buildUserMessage(
   // The hidden custom prompt rides after a marker in the period text (engine.goToYear).
   const [periodText, direction] = (period ?? "").split(" ||DIRECTION|| ");
   lines.push("", `Period to pick from: ${periodText || PERIODS[Math.floor(Math.random() * PERIODS.length)]}.`);
+  const exactYear = Number(periodText?.match(/year (-?\d+)/)?.[1]);
+  if (Number.isFinite(exactYear) && periodText) {
+    lines.push(`Photographic look for ${exactYear} (rule 6), use exactly these words: "${photoLook(exactYear)}".`);
+  }
   if (direction?.trim()) lines.push("", overrideRules(direction.trim()));
   lines.push("", "Return the JSON object now.");
   return lines.join("\n");
@@ -298,7 +320,7 @@ async function askModel(userMessage: string, image?: string, system = SYSTEM): P
               : userMessage,
           },
         ],
-        reasoning_effort: process.env.TIMELENS_REASONING ?? "none", // "none" is fastest; "low" thinks first
+        reasoning_effort: process.env.TIMELENS_REASONING ?? "low", // "low" (default) gets era details right, such as skyline heights; "none" is 2-3 s faster
         response_format: { type: "json_object" },
       }),
       signal: AbortSignal.timeout(60_000),
